@@ -1,10 +1,12 @@
 
+
 name: AEIDSA Access APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches:
+      - main
 
 jobs:
   build:
@@ -20,15 +22,24 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Preparar proyecto
+      - name: Extraer proyecto
         run: |
           mkdir proyecto
-          unzip -o *.zip -d proyecto
-          find proyecto -name gradlew
+          unzip -o aeidsa_access_android_reconstruido.zip -d proyecto
+
+      - name: Buscar Gradle
+        run: |
+          find proyecto -name gradlew -type f
 
       - name: Compilar APK
         run: |
-          cd proyecto
+          GRADLEW=$(find proyecto -name gradlew -type f | head -n 1)
+          if [ -z "$GRADLEW" ]; then
+            echo "No se encuentra gradlew"
+            exit 1
+          fi
+          DIR=$(dirname "$GRADLEW")
+          cd "$DIR"
           chmod +x gradlew
           ./gradlew assembleDebug
 
