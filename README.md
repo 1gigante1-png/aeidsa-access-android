@@ -1,29 +1,11 @@
-# AEIDSA ACCESS — proyecto Android 0.1.0
+# AEIDSA Access Android
 
-Este proyecto genera un **APK de prueba (debug)** mediante GitHub Actions. No es todavía una versión comercial ni incluye IA conectada a un servidor.
+Proyecto Android mínimo reconstruido para compilar una primera APK WebView de AEIDSA Access.
 
-## Cómo obtener el APK usando GitHub
+## Importante
+Este ZIP es una **reconstrucción técnica inicial**, no el ZIP original ni una copia verificada del documento funcional anterior. La aplicación abre `https://aeidsa.wordpress.com/`. Para reproducir las funciones específicas descritas en el documento original `webAEIDSA_ACCESS.docx`, hay que volver a incorporar ese documento y sus recursos.
 
-1. Entra en https://github.com y crea una cuenta o inicia sesión.
-2. Pulsa **New repository**. Nombre sugerido: `aeidsa-access-android`. Déjalo como **Private** si prefieres.
-3. En el repositorio, pulsa **Add file → Upload files**.
-4. Descomprime este ZIP en tu ordenador y arrastra el contenido de la carpeta (incluida `.github`) a GitHub. No subas la carpeta ZIP dentro del repositorio.
-5. Pulsa **Commit changes** y confirma en la rama `main`.
-6. Abre la pestaña **Actions**. Espera a que termine el flujo **Build AEIDSA ACCESS APK** en verde.
-7. Abre esa ejecución, baja a **Artifacts** y descarga `aeidsa-access-debug-apk`. Dentro estará `app-debug.apk`.
-8. Pasa el APK a tu Android y permite la instalación desde esa fuente cuando el teléfono lo solicite.
+## Compilar
+Requiere JDK 17 y Android SDK 35. En un equipo con Gradle disponible: `gradle assembleDebug`. En Linux/macOS, `./gradlew assembleDebug` descarga Gradle 8.7 automáticamente.
 
-## Qué incluye esta primera prueba
-
-- Aplicación Android con WebView local.
-- Lectura de texto mediante el motor de voz del dispositivo (español).
-- Controles de tamaño de texto y contraste.
-- Interfaz inicial en español.
-
-## Limitaciones importantes
-
-- Es un APK **debug** para pruebas, no una versión firmada para distribución comercial.
-- La voz utiliza el motor instalado en el móvil; no garantiza una voz femenina concreta.
-- No incluye todavía reconocimiento de voz, traducción, IA remota, pagos, cuentas ni panel BUSINESS.
-- Antes de venderla habrá que implementar privacidad, consentimiento, backend seguro, firma de release y pruebas de accesibilidad.
-- No incluyas contraseñas, claves privadas ni datos bancarios en el repositorio.
+En GitHub, el workflow `.github/workflows/android.yml` compila con JDK 17 y publica el APK como artefacto de la ejecución.

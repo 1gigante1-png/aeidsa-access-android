@@ -1,14 +1,3 @@
-plugins { id 'com.android.application' }
-
-android {
-    namespace 'org.aeidsa.access'
-    compileSdk 35
-
-    defaultConfig {
-        applicationId 'org.aeidsa.access'
-        minSdk 23
-        targetSdk 35
-        versionCode 1
-        versionName '0.1.0'
-    }
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
 }
