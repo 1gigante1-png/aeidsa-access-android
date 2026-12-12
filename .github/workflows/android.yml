@@ -1,0 +1,49 @@
+
+name: AEIDSA Access APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Extraer proyecto
+        run: |
+          mkdir proyecto
+          unzip -o aeidsa_access_android_reconstruido.zip -d proyecto
+
+      - name: Buscar Gradle
+        run: |
+          find proyecto -name gradlew -type f
+
+      - name: Compilar APK
+        run: |
+          GRADLEW=$(find proyecto -name gradlew -type f | head -n 1)
+          if [ -z "$GRADLEW" ]; then
+            echo "No se encuentra gradlew"
+            exit 1
+          fi
+          DIR=$(dirname "$GRADLEW")
+          cd "$DIR"
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Guardar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: AEIDSA-Access-APK
+          path: proyecto/**/build/outputs/apk/debug/*.apk
