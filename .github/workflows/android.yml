@@ -1,11 +1,13 @@
-YAML
 
-name: AEIDSA ACCESS - Android APK
+name: Android CI
 
-on:
-  workflow_dispatch:
+'on':
   push:
-    branches: [ "main" ]
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
 
 jobs:
   build:
@@ -15,14 +17,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up JDK
+      - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           java-version: '17'
-          distribution: 'temurin'
+          distribution: temurin
           cache: gradle
 
-      - name: Grant permission
+      - name: Grant execute permission
         run: chmod +x gradlew
 
       - name: Build APK
@@ -32,4 +34,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: AEIDSA-ACCESS-APK
-          path: app/build/outputs/apk/debug
+          path: app/build/outputs/apk/debug/*.apk
