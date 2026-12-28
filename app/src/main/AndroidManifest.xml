@@ -6,6 +6,8 @@
     <application
         android:allowBackup="false"
         android:label="AEIDSA ACCESS"
+        android:icon="@drawable/ic_aeidsa"
+        android:roundIcon="@drawable/ic_aeidsa"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="false">
         <activity
