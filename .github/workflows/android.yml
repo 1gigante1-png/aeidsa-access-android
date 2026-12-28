@@ -23,38 +23,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Extract Android project
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -f aeidsa_access_android_reconstruido.zip
-          mkdir -p proyecto
-          unzip -q -o aeidsa_access_android_reconstruido.zip -d proyecto
-          test -f proyecto/aeidsa_access_android/gradlew
-          test -f proyecto/aeidsa_access_android/app/build.gradle
-
-
-      - name: Inspect extracted Android source
-        shell: bash
-        run: |
-          set -euo pipefail
-          for f in proyecto/aeidsa_access_android/settings.gradle proyecto/aeidsa_access_android/build.gradle proyecto/aeidsa_access_android/gradle.properties proyecto/aeidsa_access_android/app/build.gradle proyecto/aeidsa_access_android/app/src/main/AndroidManifest.xml proyecto/aeidsa_access_android/app/src/main/java/org/aeidsa/access/MainActivity.java proyecto/aeidsa_access_android/app/src/main/res/values/styles.xml proyecto/aeidsa_access_android/README.md; do
-            if [ -f "$f" ]; then
-              echo "===== SOURCE FILE: $f ====="
-              cat "$f"
-            fi
-          done
-
-      - name: Package Android source for review
-        uses: actions/upload-artifact@v4
-        with:
-          name: AEIDSA-Android-Source
-          path: proyecto/aeidsa_access_android/
-          if-no-files-found: error
-          retention-days: 7
-
       - name: Build APK
-        working-directory: proyecto/aeidsa_access_android
         shell: bash
         run: |
           set -euo pipefail
@@ -66,6 +35,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: AEIDSA-Access-APK
-          path: proyecto/aeidsa_access_android/app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 90
