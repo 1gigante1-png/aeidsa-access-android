@@ -16,35 +16,33 @@ main{max-width:820px;margin:auto;padding:16px}
 button,.button{border:0;border-radius:12px;background:var(--blue);color:white;padding:13px 16px;min-height:48px;font-size:16px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 button.light,.button.light{background:#e5eef3;color:var(--ink)}
 button:focus,a:focus,input:focus{outline:3px solid var(--gold);outline-offset:3px}
-.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.primary-menu{display:flex;flex-direction:column;align-items:center;gap:15px;margin:18px auto 16px}
+.primary-button{width:min(100%,360px);min-height:112px;border:0;border-radius:24px;padding:13px 22px;display:flex;align-items:center;gap:18px;text-align:left;color:#183244;box-shadow:0 5px 16px #17394a20}
+.primary-button .circle{width:82px;height:82px;min-width:82px;border-radius:50%;display:grid;place-items:center;background:#ffffffb8;border:3px solid #ffffffd9}
+.primary-button svg{width:46px;height:46px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.primary-button strong{display:block;font-size:21px}.primary-button small{display:block;font-size:14px;font-weight:500;margin-top:5px}
+.primary-button.places{background:linear-gradient(135deg,#d9edf5,#a8d0df)}
+.primary-button.aids{background:linear-gradient(135deg,#fff0c9,#f2d28d)}
+.primary-button.entities{background:linear-gradient(135deg,#f8dce9,#e9b9d0)}
+.secondary-menu{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin:12px 0}
+.secondary-menu button{background:#e8eef2;color:#234357;min-height:45px;padding:10px 14px}
 .tile{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;text-align:left;min-height:166px;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:7px;box-shadow:0 2px 7px #18384b0b}
 .tile .picto{width:62px;height:62px;border-radius:16px;background:var(--pale);display:grid;place-items:center;color:var(--blue)}
 .tile .picto svg{width:42px;height:42px;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .tile strong{font-size:18px;color:var(--blue)}.tile span:last-child{font-size:14px;font-weight:400;line-height:1.35}
 .section{background:#fff;border:1px solid var(--line);border-radius:17px;padding:17px;margin:14px 0;scroll-margin-top:12px}
 .section h2{margin:0 0 8px;color:var(--blue);font-size:22px;display:flex;gap:9px;align-items:center}
-.section p{margin:7px 0 12px}.field{width:100%;min-height:49px;padding:12px;border:2px solid #aebfc9;border-radius:11px;font-size:17px;margin:6px 0 12px;color:var(--ink);background:#fff}
-.links a{display:block;color:#175477;padding:10px 3px;border-bottom:1px solid #e8eef1;text-decoration:underline}
-.result{padding:12px 2px;border-bottom:1px solid #e2e9ed;overflow-wrap:anywhere}.muted{font-size:14px;color:#526775}
-.status{background:#edf4f7;border-radius:11px;padding:12px;margin:10px 0;font-size:15px}
-.hidden{display:none}.foot{font-size:13px;color:#536875;padding:10px 2px 25px}
-@media(max-width:430px){main{padding:11px}.menu{gap:9px}.tile{min-height:158px;padding:12px}.tile .picto{width:55px;height:55px}.tile strong{font-size:16px}.tile span:last-child{font-size:13px}.tools button{flex:1}.welcome{padding:14px}}
-@media(min-width:650px){.menu{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style>
-</head>
-<body>
-<header><div class="head">
-<img class="logo" src="logo-original.jpg" alt="Logotipo original AEIDSA ACCESS: cinco manos de colores pastel dentro de un círculo de cristal">
-<div><h1>AEIDSA ACCESS</h1><p>Accesibilidad · autonomía · participación</p></div></div></header>
-<main>
-<div class="welcome"><h2>¿Qué necesitas hoy?</h2><p>Elige una opción. Los pictogramas y los textos te ayudan a encontrar cada servicio.</p></div>
+.section p{margin:7px 0 12px}.field{width:100%;min-height:49px;padding:12px;border:2px solid #aebfc9;border-radius:11px;font-size:17px<div class="welcome"><h2>Bienvenido a AEIDSA ACCESS</h2><p>Accesibilidad, autonomía y participación. Elige una de las tres opciones principales.</p></div>
 <div class="tools"><button onclick="speakPage()">🔊 Escuchar pantalla</button><button class="light" onclick="changeText(1)">A+ Texto</button><button class="light" onclick="changeText(-1)">A− Texto</button></div>
-<div class="section" style="margin-top:0"><label for="voiceLang">Idioma de voz y búsqueda</label><select id="voiceLang" class="field" onchange="setVoiceLanguage(this.value)">
-<option value="es-ES">Español</option><option value="en-US">English</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="it-IT">Italiano</option><option value="pt-PT">Português</option><option value="ca-ES">Català</option><option value="eu-ES">Euskara</option><option value="gl-ES">Galego</option><option value="ar-SA">العربية</option><option value="zh-CN">中文</option><option value="ja-JP">日本語</option><option value="hi-IN">हिन्दी</option><option value="ru-RU">Русский</option><option value="nl-NL">Nederlands</option><option value="pl-PL">Polski</option><option value="tr-TR">Türkçe</option><option value="sv-SE">Svenska</option><option value="ko-KR">한국어</option><option value="uk-UA">Українська</option></select><p class="muted">La disponibilidad del reconocimiento y de las voces depende de los idiomas instalados en Android y del proveedor de voz del dispositivo.</p></div>
-<div class="menu" aria-label="Menú principal">
-<button class="tile" onclick="go('lugares')"><span class="picto"><svg viewBox="0 0 48 48"><path d="M24 43s15-14 15-25a15 15 0 1 0-30 0c0 11 15 25 15 25z"/><circle cx="24" cy="18" r="5"/></svg></span><strong>Buscar lugares</strong><span>Servicios y espacios accesibles cerca de ti</span></button>
-<button class="tile" onclick="go('ayudas')"><span class="picto"><svg viewBox="0 0 48 48"><path d="M7 18h34M11 18v22m9-22v22m8-22v22m9-22v22M5 40h38M24 5 5 16h38L24 5z"/></svg></span><strong>Ayudas y recursos</strong><span>Subvenciones, prestaciones y convocatorias</span></button>
-<button class="tile" onclick="go('entidades')"><span class="picto"><svg viewBox="0 0 48 48"><circle cx="17" cy="15" r="7"/><circle cx="33" cy="17" r="6"/><path d="M4 40v-5a13 13 0 0 1 26 0v5M29 29a10 10 0 0 1 15 9v2"/></svg></span><strong>Entidades</strong><span>Asociaciones y organismos de apoyo</span></button>
+<div class="primary-menu" aria-label="Opciones principales">
+<button class="primary-button places" onclick="go('lugares')" aria-label="Lugares, botón superior"><span class="circle"><svg viewBox="0 0 48 48"><path d="M24 43s15-14 15-25a15 15 0 1 0-30 0c0 11 15 25 15 25z"/><circle cx="24" cy="18" r="5"/></svg></span><span><strong>LUGARES</strong><small>Busca espacios y servicios accesibles</small></span></button>
+<button class="primary-button aids" onclick="go('ayudas')" aria-label="Ayudas, botón central"><span class="circle"><svg viewBox="0 0 48 48"><path d="M7 18h34M11 18v22m9-22v22m8-22v22m9-22v22M5 40h38M24 5 5 16h38L24 5z"/></svg></span><span><strong>AYUDAS</strong><small>Prestaciones, subvenciones y recursos</small></span></button>
+<button class="primary-button entities" onclick="go('entidades')" aria-label="Entidades, botón inferior"><span class="circle"><svg viewBox="0 0 48 48"><circle cx="17" cy="15" r="7"/><circle cx="33" cy="17" r="6"/><path d="M4 40v-5a13 13 0 0 1 26 0v5M29 29a10 10 0 0 1 15 9v2"/></svg></span><span><strong>ENTIDADES</strong><small>Asociaciones y organismos de apoyo</small></span></button>
+</div>
+<div class="secondary-menu" aria-label="Otras opciones"><button onclick="go('asistente')">Asistente</button><button onclick="go('informacion')">Información</button><button onclick="go('ajustes')">Ajustes</button></div>
+<section id="ajustes" class="section"><h2>⚙️ Ajustes de accesibilidad</h2><label for="voiceLang">Idioma de voz y dictado</label><select id="voiceLang" class="field" onchange="setVoiceLanguage(this.value)">
+<option value="es-ES">Español</option><option value="en-US">English</option><option value="fr-FR">Français</option><option value="de-DE">Deutsch</option><option value="it-IT">Italiano</option><option value="pt-PT">Português</option><option value="ca-ES">Català</option><option value="eu-ES">Euskara</option><option value="gl-ES">Galego</option><option value="ar-SA">العربية</option><option value="zh-CN">中文</option><option value="ja-JP">日本語</option><option value="hi-IN">हिन्दी</option><option value="ru-RU">Русский</option><option value="nl-NL">Nederlands</option><option value="pl-PL">Polski</option><option value="tr-TR">Türkçe</option><option value="sv-SE">Svenska</option><option value="ko-KR">한국어</option><option value="uk-UA">Українська</option></select><p class="muted">El dictado y la lectura utilizan los idiomas y voces que estén disponibles en Android.</p><button class="light" onclick="speakWelcome()">Repetir presentación por voz</button></section>
+="17" r="6"/><path d="M4 40v-5a13 13 0 0 1 26 0v5M29 29a10 10 0 0 1 15 9v2"/></svg></span><strong>Entidades</strong><span>Asociaciones y organismos de apoyo</span></button>
 <button class="tile" onclick="go('asistente')"><span class="picto"><svg viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="28" rx="8"/><path d="M17 22h.1M31 22h.1M17 30q7 6 14 0M24 4v6"/></svg></span><strong>Asistente</strong><span>Orientación para encontrar información</span></button>
 <button class="tile" onclick="go('informacion')"><span class="picto"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="19"/><path d="M24 21v13M24 14h.1"/></svg></span><strong>Información AEIDSA</strong><span>Conoce el proyecto y participa</span></button>
 <button class="tile" onclick="speakPage()"><span class="picto"><svg viewBox="0 0 48 48"><path d="M7 19h9l12-10v30L16 29H7zM35 18q8 6 0 12M38 10q15 14 0 28"/></svg></span><strong>Lectura en voz alta</strong><span>Escucha el contenido de esta pantalla</span></button>
@@ -64,6 +62,8 @@ function changeText(n){base=Math.max(15,Math.min(28,base+n*2));document.document
 function setVoiceLanguage(lang){voiceLanguage=lang;setStatus('Idioma seleccionado: '+lang+'. La disponibilidad depende del motor de voz instalado.')}
 function speakText(text){if(!('speechSynthesis'in window)){setStatus('La lectura en voz alta no está disponible en este dispositivo.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=voiceLanguage;const voices=speechSynthesis.getVoices();const v=voices.find(x=>x.lang.toLowerCase()===voiceLanguage.toLowerCase())||voices.find(x=>x.lang.toLowerCase().startsWith(voiceLanguage.split('-')[0].toLowerCase()));if(v)u.voice=v;speechSynthesis.speak(u)}
 function speakPage(){speakText(document.querySelector('main').innerText)}
+function speakWelcome(){speakText('Bienvenido a AEIDSA ACCESS. En la parte superior encontrarás el botón Lugares. En el centro está el botón Ayudas. En la parte inferior está el botón Entidades. También puedes acceder al Asistente, Información y Ajustes.')}
+window.addEventListener('load',()=>setTimeout(speakWelcome,900));
 function setStatus(s){document.getElementById('status').textContent=s}
 function startVoice(target){const input=document.getElementById(target);if(window.AEIDSA&&AEIDSA.startVoiceRecognition){AEIDSA.startVoiceRecognition(voiceLanguage);window.voiceTarget=target;setStatus('Escuchando… habla ahora.');return}const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){setStatus('El reconocimiento de voz no está disponible en este WebView. Puedes usar el teclado por voz de Android.');return}const rec=new SR();rec.lang=voiceLanguage;rec.interimResults=false;rec.maxAlternatives=1;rec.onstart=()=>setStatus('Escuchando…');rec.onerror=()=>setStatus('No se pudo reconocer la voz. Comprueba el permiso de micrófono o usa el teclado por voz.');rec.onresult=e=>{input.value=e.results[0][0].transcript;setStatus('Voz reconocida. Revisa el texto y pulsa buscar o consultar.')};rec.start()}
 window.onNativeVoiceResult=function(text){if(window.voiceTarget&&document.getElementById(window.voiceTarget)){document.getElementById(window.voiceTarget).value=text;setStatus('Voz reconocida. Revisa el texto antes de enviarlo.')}else setStatus('Voz reconocida: '+text)};
