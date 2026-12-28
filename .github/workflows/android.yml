@@ -33,6 +33,18 @@ jobs:
           test -f proyecto/aeidsa_access_android/gradlew
           test -f proyecto/aeidsa_access_android/app/build.gradle
 
+
+      - name: Inspect extracted Android source
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in proyecto/aeidsa_access_android/settings.gradle proyecto/aeidsa_access_android/build.gradle proyecto/aeidsa_access_android/gradle.properties proyecto/aeidsa_access_android/app/build.gradle proyecto/aeidsa_access_android/app/src/main/AndroidManifest.xml proyecto/aeidsa_access_android/app/src/main/java/org/aeidsa/access/MainActivity.java proyecto/aeidsa_access_android/app/src/main/res/values/styles.xml proyecto/aeidsa_access_android/README.md; do
+            if [ -f "$f" ]; then
+              echo "===== SOURCE FILE: $f ====="
+              cat "$f"
+            fi
+          done
+
       - name: Build APK
         working-directory: proyecto/aeidsa_access_android
         shell: bash
