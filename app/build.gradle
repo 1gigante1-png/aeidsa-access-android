@@ -11,6 +11,6 @@ android {
         minSdk 23
         targetSdk 35
         versionCode 8
-        versionName '1.7'
+        versionName '1.7' // Menú circular y fotografías por geolocalización
     }
 }
