@@ -10,7 +10,7 @@ android {
         applicationId 'org.aeidsa.access'
         minSdk 23
         targetSdk 35
-        versionCode 10
-        versionName '1.9' // Menú circular y fotografías por geolocalización
+        versionCode 11
+        versionName '2.0' // Interfaz azul corporativa y fondos dinámicos por geolocalización
     }
 }
