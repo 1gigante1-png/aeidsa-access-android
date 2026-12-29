@@ -1,4 +1,4 @@
-name: AEIDSA Access APK
+name: AEIDSA Access APK - build and publish
 
 on:
   workflow_dispatch:
@@ -13,6 +13,7 @@ jobs:
   build:
     name: Build and verify Android APK
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout repository
         uses: actions/checkout@v5
@@ -46,32 +47,17 @@ jobs:
           set -euo pipefail
           APK="app/build/outputs/apk/debug/app-debug.apk"
           BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
-
-          echo "=== APK file ==="
           file "$APK"
           ls -lh "$APK"
-
-          echo "=== APK contents ==="
-          unzip -l "$APK"
-
-          echo "=== Required application files ==="
           unzip -Z1 "$APK" | grep -Fx "assets/index.html"
           unzip -Z1 "$APK" | grep -Fx "classes.dex"
           unzip -Z1 "$APK" | grep -Fx "resources.arsc"
           unzip -Z1 "$APK" | grep -E "/ic_aeidsa\.(png|jpg|webp)$"
-
-          echo "=== Android package metadata ==="
           "$BUILD_TOOLS/aapt" dump badging "$APK" | tee /tmp/apk-badging.txt
           grep -F "package: name='org.aeidsa.access'" /tmp/apk-badging.txt
           grep -F "sdkVersion:'23'" /tmp/apk-badging.txt
-
-          echo "=== ZIP alignment ==="
           "$BUILD_TOOLS/zipalign" -c -v 4 "$APK"
-
-          echo "=== APK signature ==="
           "$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK"
-
-          echo "=== Final size check ==="
           SIZE=$(stat -c%s "$APK")
           test "$SIZE" -gt 15000
           echo "Verified APK size: $SIZE bytes"
