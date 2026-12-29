@@ -12,6 +12,8 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.webkit.WebResourceError;
+import android.view.View;
 import android.widget.Toast;
 import android.Manifest;
 import android.content.pm.PackageManager;
@@ -26,14 +28,26 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        try {
         webView = new WebView(this);
+        webView.setVisibility(View.VISIBLE);
         WebSettings s = webView.getSettings();
-        s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setGeolocationEnabled(true);
-        s.setAllowFileAccess(true); s.setAllowContentAccess(false);
-        s.setAllowFileAccessFromFileURLs(false); s.setAllowUniversalAccessFromFileURLs(false);
-        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);
+        s.setGeolocationEnabled(true);
+        s.setAllowFileAccess(true);
+        s.setAllowContentAccess(false);
+        s.setAllowFileAccessFromFileURLs(false);
+        s.setAllowUniversalAccessFromFileURLs(false);
+        if (Build.VERSION.SDK_INT >= 21) s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
+        if (Build.VERSION.SDK_INT >= 26) s.setSafeBrowsingEnabled(true);
         webView.addJavascriptInterface(new VoiceBridge(), "AEIDSA");
         webView.setWebViewClient(new WebViewClient() {
+            @Override public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
+                if (request.isForMainFrame()) {
+                    view.loadDataWithBaseURL(null, "<html><meta name='viewport' content='width=device-width,initial-scale=1'><body style='font-family:sans-serif;padding:24px;color:#173b56'><h2>AEIDSA ACCESS</h2><p>No se pudo cargar la pantalla. Comprueba la conexión e inténtalo de nuevo.</p><button onclick='location.reload()'>Reintentar</button></body></html>", "text/html", "UTF-8", null);
+                }
+            }
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 return openExternal(request.getUrl());
             }
@@ -51,7 +65,13 @@ public class MainActivity extends Activity {
             }
         });
         setContentView(webView);
-        if (state == null || webView.restoreState(state) == null) webView.loadUrl("file:///android_asset/index.html");
+        if (state == null || webView.restoreState(state) == null) {
+            webView.loadUrl("file:///android_asset/index.html");
+        }
+        } catch (Exception ex) {
+            Toast.makeText(this, "No se pudo iniciar AEIDSA ACCESS. Actualiza Android System WebView.", Toast.LENGTH_LONG).show();
+            finish();
+        }
     }
     private boolean openExternal(Uri uri) {
         String scheme = uri.getScheme() == null ? "" : uri.getScheme().toLowerCase();
