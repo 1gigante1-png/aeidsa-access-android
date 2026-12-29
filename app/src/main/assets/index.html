@@ -6,8 +6,8 @@
 <style>
 :root{--ink:#193244;--blue:#294f68;--line:#d5e1e8;--bg:#f4f7f9}
 *{box-sizing:border-box}html{font-size:18px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;line-height:1.45}
-header{background:linear-gradient(135deg,#203f59,#527a91);color:#fff;padding:18px 16px}
-.head{max-width:760px;margin:auto;display:flex;align-items:center;gap:14px}.logo{width:72px;height:72px;object-fit:contain;border-radius:50%;background:#fff}.head h1{font-size:clamp(23px,5vw,30px);margin:0}.head p{font-size:14px;margin:3px 0 0}
+header{background:linear-gradient(135deg,#203f59,#527a91);color:#fff;padding:14px 16px 16px}
+.hero{max-width:760px;margin:0 auto 13px;position:relative;height:clamp(150px,34vw,230px);overflow:hidden;border-radius:18px;background:#1d3d53;box-shadow:0 5px 18px #102d4033}.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}.hero img.active{opacity:1}.hero:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#102b40b8)}.hero-caption{position:absolute;z-index:1;left:16px;right:16px;bottom:12px;color:#fff;font-size:clamp(17px,4vw,22px);font-weight:700;text-shadow:0 2px 5px #000}.head{max-width:760px;margin:auto;display:flex;align-items:center;gap:14px}.logo{width:72px;height:72px;object-fit:contain;border-radius:50%;background:#fff}.head h1{font-size:clamp(23px,5vw,30px);margin:0}.head p{font-size:14px;margin:3px 0 0}
 main{max-width:760px;margin:auto;padding:16px}.intro{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}.intro p{margin:0}
 .menu{display:grid;gap:13px;margin:14px 0}.mainbtn{width:100%;min-height:108px;border:0;border-radius:22px;padding:12px 18px;display:flex;align-items:center;gap:18px;text-align:left;color:#183244;box-shadow:0 4px 14px #17394a18}
 .mainbtn.places{background:linear-gradient(135deg,#d9edf5,#a8d0df)}.mainbtn.aids{background:linear-gradient(135deg,#fff0c9,#f2d28d)}.mainbtn.entities{background:linear-gradient(135deg,#f8dce9,#e9b9d0)}
@@ -24,7 +24,7 @@ button,a,input,select{font:inherit}button{cursor:pointer}button:focus,a:focus,in
 </style>
 </head>
 <body>
-<header><div class="head"><img class="logo" src="logo-original.jpg" alt="Logotipo AEIDSA ACCESS"><div><h1>AEIDSA ACCESS</h1><p>Asistente Universal de Accesibilidad</p></div></div></header>
+<header><div class="hero" role="img" aria-label="Imágenes de accesibilidad, movilidad y transporte inclusivo"><img class="active" src="https://images.unsplash.com/photo-1785400822205-2cfe8039326d?auto=format&fit=crop&w=1400&q=80" alt="Pasillo de transporte público con pavimento táctil y ascensor"><img src="https://images.unsplash.com/photo-1777022488894-ae0275b5f90d?auto=format&fit=crop&w=1400&q=80" alt="Pavimento podotáctil para orientación"><img src="https://images.unsplash.com/photo-1671165719954-e5961c15a016?auto=format&fit=crop&w=1400&q=80" alt="Autobús urbano con rampa de acceso"><img src="https://images.unsplash.com/photo-1764745222916-d98d898f2594?auto=format&fit=crop&w=1400&q=80" alt="Persona en silla de ruedas en un paso peatonal"><div class="hero-caption" id="heroCaption">Espacios accesibles, ciudades para todos</div></div><div class="head"><img class="logo" src="logo-original.jpg" alt="Logotipo AEIDSA ACCESS"><div><h1>AEIDSA ACCESS</h1><p>Asistente Universal de Accesibilidad</p></div></div></header>
 <main>
 <div id="home">
 <div class="intro"><p>Elige una opción. Pulsa un pictograma para continuar.</p></div>
@@ -47,6 +47,7 @@ button,a,input,select{font:inherit}button{cursor:pointer}button:focus,a:focus,in
 </main>
 <script>
 let base=18,voiceLanguage='es-ES',voiceTarget='';
+const heroCaptions=['Espacios accesibles, ciudades para todos','La señalización táctil también orienta','Transporte público sin barreras','Movilidad e inclusión en cada recorrido'];let heroIndex=0;setInterval(()=>{const imgs=document.querySelectorAll('.hero img');if(!imgs.length)return;imgs[heroIndex].classList.remove('active');heroIndex=(heroIndex+1)%imgs.length;imgs[heroIndex].classList.add('active');document.getElementById('heroCaption').textContent=heroCaptions[heroIndex]},6500);
 function showPanel(id){document.getElementById('home').hidden=true;document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==id);const p=document.getElementById(id);p.scrollIntoView({behavior:'smooth',block:'start'});p.querySelector('h2')?.focus?.();if(id==='lugares')document.getElementById('near').focus({preventScroll:true});}
 function goHome(){document.querySelectorAll('.panel').forEach(p=>p.hidden=true);document.getElementById('home').hidden=false;window.scrollTo({top:0,behavior:'smooth'});}
 function changeText(n){base=Math.max(16,Math.min(28,base+n*2));document.documentElement.style.fontSize=base+'px';}
