@@ -34,6 +34,9 @@ public class MainActivity extends Activity {
         WebSettings s = webView.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
+        // Keep target=_blank links inside this WebView so the navigation handler can open them.
+        s.setSupportMultipleWindows(false);
+        s.setJavaScriptCanOpenWindowsAutomatically(false);
         s.setGeolocationEnabled(true);
         s.setAllowFileAccess(true);
         s.setAllowContentAccess(false);
