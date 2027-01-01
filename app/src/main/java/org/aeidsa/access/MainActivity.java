@@ -5,6 +5,8 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.speech.RecognizerIntent;
+import android.speech.tts.TextToSpeech;
+import java.util.Locale;
 import android.webkit.GeolocationPermissions;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
@@ -23,12 +25,25 @@ import java.util.ArrayList;
 public class MainActivity extends Activity {
     private static final int LOCATION_REQUEST = 41, MICROPHONE_REQUEST = 42, VOICE_RESULT = 43;
     private WebView webView;
+    private TextToSpeech textToSpeech;
+    private boolean ttsReady = false;
+    private String queuedSpeech = null, queuedSpeechLanguage = "es-ES";
     private GeolocationPermissions.Callback pendingGeoCallback;
     private String pendingGeoOrigin, pendingVoiceLanguage = "es-ES";
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
         try {
+        textToSpeech = new TextToSpeech(this, result -> {
+            if (result == TextToSpeech.SUCCESS) {
+                ttsReady = true;
+                if (queuedSpeech != null) {
+                    String text = queuedSpeech, language = queuedSpeechLanguage;
+                    queuedSpeech = null;
+                    speakNative(text, language);
+                } else notifyTtsStatus("Voz preparada.");
+            } else notifyTtsStatus("No se pudo iniciar el motor de voz de Android.");
+        });
         webView = new WebView(this);
         webView.setVisibility(View.VISIBLE);
         WebSettings s = webView.getSettings();
@@ -86,7 +101,30 @@ public class MainActivity extends Activity {
         }
         return true;
     }
+    private void notifyTtsStatus(String message) {
+        if (webView != null) webView.post(() -> webView.evaluateJavascript(
+            "if(window.onNativeTtsStatus)window.onNativeTtsStatus(" + org.json.JSONObject.quote(message) + ")", null));
+    }
+    private void speakNative(String text, String language) {
+        if (textToSpeech == null || !ttsReady) {
+            queuedSpeech = text; queuedSpeechLanguage = language;
+            notifyTtsStatus("Preparando la voz…"); return;
+        }
+        int result = textToSpeech.setLanguage(Locale.forLanguageTag(language));
+        if (result == TextToSpeech.LANG_MISSING_DATA || result == TextToSpeech.LANG_NOT_SUPPORTED) {
+            notifyTtsStatus("La voz " + language + " no está instalada o no es compatible. Instala sus datos en Ajustes de texto a voz de Android."); return;
+        }
+        textToSpeech.setSpeechRate(1.0f);
+        textToSpeech.speak(text, TextToSpeech.QUEUE_FLUSH, null, "aeidsa-" + System.currentTimeMillis());
+        notifyTtsStatus("Leyendo en " + language + ".");
+    }
     private class VoiceBridge {
+        @JavascriptInterface public void speakText(String text, String language) {
+            runOnUiThread(() -> { if (text != null && !text.trim().isEmpty()) speakNative(text, language == null ? "es-ES" : language); });
+        }
+        @JavascriptInterface public void stopSpeech() {
+            runOnUiThread(() -> { if (textToSpeech != null) textToSpeech.stop(); queuedSpeech = null; });
+        }
         @JavascriptInterface public void startVoiceRecognition(String language) {
             runOnUiThread(() -> { pendingVoiceLanguage = (language == null || language.trim().isEmpty()) ? "es-ES" : language;
                 if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED)
@@ -126,5 +164,9 @@ public class MainActivity extends Activity {
     private boolean hasPermission(String p) { return Build.VERSION.SDK_INT < 23 || checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED; }
     @Override protected void onSaveInstanceState(Bundle out) { if (webView != null) webView.saveState(out); super.onSaveInstanceState(out); }
     @Override public void onBackPressed() { if (webView != null && webView.canGoBack()) webView.goBack(); else super.onBackPressed(); }
-    @Override protected void onDestroy() { if (webView != null) { webView.stopLoading(); webView.removeJavascriptInterface("AEIDSA"); webView.destroy(); webView = null; } super.onDestroy(); }
+    @Override protected void onDestroy() {
+        if (textToSpeech != null) { textToSpeech.stop(); textToSpeech.shutdown(); textToSpeech = null; }
+        if (webView != null) { webView.stopLoading(); webView.removeJavascriptInterface("AEIDSA"); webView.destroy(); webView = null; }
+        super.onDestroy();
+    }
 }
