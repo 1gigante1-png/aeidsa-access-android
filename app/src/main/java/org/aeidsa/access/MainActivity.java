@@ -49,6 +49,8 @@ public class MainActivity extends Activity {
         WebSettings s = webView.getSettings();
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);
+        // Use WebView's bounded on-disk cache for page resources and saved language preferences.
+        s.setCacheMode(WebSettings.LOAD_DEFAULT);
         // Keep target=_blank links inside this WebView so the navigation handler can open them.
         s.setSupportMultipleWindows(false);
         s.setJavaScriptCanOpenWindowsAutomatically(false);
@@ -115,7 +117,9 @@ public class MainActivity extends Activity {
             notifyTtsStatus("La voz " + language + " no está instalada o no es compatible. Instala sus datos en Ajustes de texto a voz de Android."); return;
         }
         textToSpeech.setSpeechRate(1.0f);
-        textToSpeech.speak(text, TextToSpeech.QUEUE_FLUSH, null, "aeidsa-" + System.currentTimeMillis());
+        // Flush the previous utterance so language changes never mix two languages.
+        android.os.Bundle utteranceParams = new android.os.Bundle();
+        textToSpeech.speak(text, TextToSpeech.QUEUE_FLUSH, utteranceParams, "aeidsa-" + System.nanoTime());
         notifyTtsStatus("Leyendo en " + language + ".");
     }
     private class VoiceBridge {
